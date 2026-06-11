@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Base64 Encoder/Decoder</title>
+<style>
+  body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #1e1e2f;
+    color: #eee;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px;
+  }
+  h1 { color: #4fd1c5; }
+  textarea {
+    width: 100%;
+    max-width: 600px;
+    height: 120px;
+    margin: 10px 0;
+    padding: 10px;
+    border-radius: 8px;
+    border: none;
+    background: #2a2a3d;
+    color: #fff;
+    font-size: 14px;
+    resize: vertical;
+  }
+  .buttons { display: flex; gap: 10px; margin: 10px 0; }
+  button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    background: #4fd1c5;
+    color: #1e1e2f;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  button:hover { background: #38b2ac; }
+  .container { width: 100%; max-width: 600px; }
+</style>
+</head>
+<body>
+
+<h1>Base64 Encoder / Decoder</h1>
+
+<div class="container">
+  <label>Input</label>
+  <textarea id="inputText" placeholder="Type or paste text here..."></textarea>
+
+  <div class="buttons">
+    <button onclick="encodeText()">Encode</button>
+    <button onclick="decodeText()">Decode</button>
+    <button onclick="clearAll()">Clear</button>
+  </div>
+
+  <label>Output</label>
+  <textarea id="outputText" readonly placeholder="Result will appear here..."></textarea>
+</div>
+
+<script>
+function encodeText() {
+  const input = document.getElementById('inputText').value;
+  try {
+    document.getElementById('outputText').value = btoa(input);
+  } catch (e) {
+    document.getElementById('outputText').value = "Error: " + e.message;
+  }
+}
+
+function decodeText() {
+  const input = document.getElementById('inputText').value;
+  try {
+    document.getElementById('outputText').value = atob(input);
+  } catch (e) {
+    document.getElementById('outputText').value = "Error: Invalid Base64 string";
+  }
+}
+
+function clearAll() {
+  document.getElementById('inputText').value = '';
+  document.getElementById('outputText').value = '';
+}
+</script>
+
+</body>
+</html>
